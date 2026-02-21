@@ -3,45 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TikDown | تحميل فيديوهات تيك توك</title>
+    <title>TikDown Pro | أسرع محمل تيك توك</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3046/3046121.png">
     <style>
-        body { background: #010101; color: white; font-family: sans-serif; text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-        .box { background: #121212; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(254, 44, 85, 0.2); }
-        h1 { color: #fe2c55; font-size: 2.5rem; margin-bottom: 10px; }
-        input { width: 100%; padding: 15px; border-radius: 8px; border: 2px solid #333; background: #222; color: white; margin-bottom: 20px; box-sizing: border-box; }
-        button { background: #fe2c55; color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.1rem; }
+        :root { --main-color: #fe2c55; --bg-dark: #010101; --card-bg: #121212; }
+        body { background: var(--bg-dark); color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        .navbar { background: var(--card-bg); padding: 15px; border-bottom: 2px solid var(--main-color); font-size: 1.5rem; font-weight: bold; color: var(--main-color); }
+        .hero { padding: 50px 20px; text-align: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { color: #ccc; margin-bottom: 30px; }
+        .container { display: flex; justify-content: center; padding: 20px; }
+        .download-card { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 100%; max-width: 500px; box-shadow: 0 10px 40px rgba(254, 44, 85, 0.1); border: 1px solid #222; }
+        input { width: 100%; padding: 18px; border-radius: 12px; border: 2px solid #333; background: #1a1a1a; color: white; font-size: 1rem; margin-bottom: 20px; box-sizing: border-box; transition: 0.3s; }
+        input:focus { border-color: var(--main-color); outline: none; }
+        button { background: var(--main-color); color: white; border: none; padding: 18px; border-radius: 12px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1.2rem; transition: 0.3s; }
+        button:hover { transform: scale(1.02); opacity: 0.9; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; padding: 40px 20px; max-width: 800px; margin: 0 auto; }
+        .feature-item { background: #1a1a1a; padding: 20px; border-radius: 15px; text-align: center; font-size: 0.9rem; }
+        .feature-item i { color: var(--main-color); display: block; margin-bottom: 10px; font-size: 1.5rem; }
+        footer { padding: 30px; border-top: 1px solid #222; color: #666; font-size: 0.8rem; text-align: center; }
     </style>
 </head>
 <body>
-    <h1>TikDown</h1>
-    <p>حمل فيديوهات تيك توك بدون علامة مائية</p>
-    
-    <div class="box">
-        <input type="text" id="videoUrl" placeholder="الصق رابط الفيديو هنا...">
-        <button onclick="startDownload()">تحميل الآن</button>
+
+    <div class="navbar">TikDown Pro</div>
+
+    <div class="hero">
+        <h1>تحميل فيديوهات TikTok</h1>
+        <p>بدون علامة مائية • جودة عالية • مجاني تماماً</p>
     </div>
+
+    <div class="container">
+        <div class="download-card">
+            <input type="text" id="videoUrl" placeholder="أدخل رابط فيديو تيك توك هنا...">
+            <button onclick="startDownload()">تحميل الآن</button>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-item">🚀 <b>سرعة فائقة</b><br>تحميل فوري مباشر</div>
+        <div class="feature-item">💎 <b>جودة HD</b><br>بدون أي علامات مائية</div>
+        <div class="feature-item">📱 <b>يدعم الكل</b><br>أندرويد، آيفون، كمبيوتر</div>
+    </div>
+
+    <footer>
+        © 2026 TikDown Pro - جميع الحقوق محفوظة
+    </footer>
 
     <script>
         async function startDownload() {
             const url = document.getElementById('videoUrl').value;
-            if(!url) return alert("يرجى وضع الرابط أولاً!");
+            if(!url) return alert("من فضلك ضع الرابط أولاً!");
             
-            alert("جاري تجهيز الفيديو... انتظر لحظة");
+            const btn = document.querySelector('button');
+            btn.innerHTML = "جاري المعالجة...";
+            btn.style.background = "#555";
+
             try {
                 const response = await fetch(`https://www.tikwm.com/api/?url=${url}`);
                 const data = await response.json();
                 if(data.code === 0) {
                     window.location.href = data.data.play; 
                 } else {
-                    alert("الرابط غير صحيح أو الفيديو خاص");
+                    alert("عذراً، الرابط غير صحيح!");
                 }
             } catch (error) {
                 alert("خطأ في الاتصال بالسيرفر");
+            } finally {
+                btn.innerHTML = "تحميل الآن";
+                btn.style.background = "#fe2c55";
             }
         }
     </script>
-</    <script src="https://pl28761590.effectivegatecpm.com/20/f1/b7/20f1b770d27571577c53fbc8b50c19fa.js"></script>
+
+    <script src="https://pl28761590.effectivegatecpm.com/20/f1/b7/20f1b770d27571577c53fbc8b50c19fa.js"></script>
+
 </body>
-</html>
->
 </html>
